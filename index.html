@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>grupoafinascab | Comunidad y Perfeccionamiento de Padel</title>
+    <meta name="description" content="Blog informativo y academia de padel en grupoafinascab. Mejora tu técnica, encuentra equipo y conoce las mejores palas del mercado.">
+    
+    <style>
+        :root {
+            --padel-blue: #005f73;
+            --padel-green: #94d2bd;
+            --ball-yellow: #e9ff70;
+            --dark: #001219;
+            --light: #f8f9fa;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Outfit', sans-serif;
+        }
+
+        body {
+            background-color: var(--light);
+            color: var(--dark);
+            line-height: 1.6;
+        }
+
+        /* Navegación - Requisito Google: Estructura lógica */
+        header {
+            background: var(--dark);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--ball-yellow);
+            text-transform: lowercase;
+            text-decoration: none;
+        }
+
+        .logo span { color: white; }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: 0.3s;
+        }
+
+        nav a:hover { color: var(--ball-yellow); }
+
+        /* Hero - Claridad de oferta */
+        .hero {
+            background: linear-gradient(rgba(0, 18, 25, 0.8), rgba(0, 18, 25, 0.8)), 
+                        url('https://images.unsplash.com/photo-1626225000109-7756f7093222?auto=format&fit=crop&w=1200&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 65vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero h1 { font-size: clamp(2rem, 5vw, 3.5rem); margin-bottom: 15px; }
+        .hero p { font-size: 1.2rem; margin-bottom: 30px; max-width: 600px; color: var(--padel-green); }
+
+        .btn-main {
+            background: var(--ball-yellow);
+            color: var(--dark);
+            padding: 15px 40px;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: 0.3s;
+        }
+
+        .btn-main:hover { transform: translateY(-3px); box-shadow: 0 10px 20px rgba(233, 255, 112, 0.3); }
+
+        /* Blog Informativo - Sección de Contenido */
+        .blog-section {
+            max-width: 1200px;
+            margin: 80px auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 { font-size: 2.2rem; color: var(--padel-blue); }
+
+        .grid-blog {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+
+        .article-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+
+        .article-card:hover { transform: scale(1.02); }
+
+        .article-content { padding: 25px; }
+        .article-content h3 { margin-bottom: 12px; color: var(--dark); }
+        .article-content p { font-size: 0.95rem; color: #555; }
+
+        /* Formulario de Contacto - Recopilación transparente de datos */
+        .cta-area {
+            background: var(--padel-blue);
+            padding: 80px 5%;
+            color: white;
+        }
+
+        .form-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: rgba(255,255,255,0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+        }
+
+        label { display: block; margin-bottom: 8px; font-size: 0.9rem; }
+        input, select {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 20px;
+            border: none;
+            border-radius: 5px;
+        }
+
+        /* Footer Legal - OBLIGATORIO para cumplimiento de Google */
+        footer {
+            background: #f1f1f1;
+            padding: 50px 5% 20px;
+            text-align: center;
+            border-top: 1px solid #ddd;
+        }
+
+        .footer-details { margin-bottom: 30px; font-size: 0.9rem; }
+
+        .legal-links {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .legal-links a {
+            color: #666;
+            text-decoration: none;
+            font-size: 0.8rem;
+            transition: 0.3s;
+        }
+
+        .legal-links a:hover { color: var(--padel-blue); }
+
+        @media (max-width: 768px) {
+            .grid-blog { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="logo">grupo<span>afinascab</span></a>
+        <nav>
+            <a href="#blog">Blog de Técnica</a>
+            <a href="#entrenamiento">Entrenamiento</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <section class="hero">
+        <h1>Domina la Pista en grupoafinascab</h1>
+        <p>Tu blog de referencia para mejorar tu juego, conocer el equipo ideal y conectar con otros apasionados del padel.</p>
+        <a href="#contacto" class="btn-main">Únete a la Comunidad</a>
+    </section>
+
+    <main class="blog-section" id="blog">
+        <div class="section-title">
+            <h2>Consejos de Expertos</h2>
+            <p>Aprende de los mejores para subir de categoría.</p>
+        </div>
+
+        <div class="grid-blog">
+            <article class="article-card">
+                <div class="article-content">
+                    <h3>¿Cómo elegir tu pala en 2026?</h3>
+                    <p>No todas las palas son iguales. Analizamos las diferencias entre forma de diamante, lágrima y redonda según tu estilo de juego.</p>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <div class="article-content">
+                    <h3>La técnica de la "Bandeja" perfecta</h3>
+                    <p>Descubre los secretos biomecánicos para ejecutar uno de los golpes más importantes del padel sin lesionarte el hombro.</p>
+                </div>
+            </article>
+
+            <article class="article-card">
+                <div class="article-content">
+                    <h3>Psicología en el Padel: El tercer set</h3>
+                    <p>Mantener la concentración cuando el cansancio aprieta es clave. Te damos tips para gestionar la presión en puntos de oro.</p>
+                </div>
+            </article>
+        </div>
+    </main>
+
+    <section class="cta-area" id="contacto">
+        <div class="form-container">
+            <h2 style="text-align: center; margin-bottom: 25px;">Recibe nuestra Guía Técnica</h2>
+            <form action="#">
+                <label for="name">Nombre Completo</label>
+                <input type="text" id="name" placeholder="Tu nombre" required>
+                
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="ejemplo@correo.com" required>
+
+                <label for="level">Nivel de juego</label>
+                <select id="level">
+                    <option value="iniciacion">Iniciación</option>
+                    <option value="intermedio">Intermedio / Avanzado</option>
+                    <option value="pro">Competición</option>
+                </select>
+
+                <button type="submit" class="btn-main" style="width: 100%; border: none; cursor: pointer;">Quiero la Guía Gratis</button>
+            </form>
+            <p style="font-size: 0.7rem; text-align: center; margin-top: 15px; opacity: 0.8;">
+                * En grupoafinascab respetamos tu privacidad. No enviamos spam y puedes darte de baja cuando quieras.
+            </p>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-details">
+            <p><strong>Grupo Afinascab Padel Solutions</strong></p>
+            <p>Calle del Deporte 10, Ciudad Deportiva, 28001 Madrid</p>
+            <p>hola@grupoafinascab.com | +34 900 123 456</p>
+        </div>
+
+        <div class="legal-links">
+            <a href="#">Aviso Legal</a>
+            <a href="#">Política de Privacidad</a>
+            <a href="#">Política de Cookies</a>
+            <a href="#">Términos y Condiciones</a>
+        </div>
+
+        <p style="font-size: 0.7rem; color: #888;">&copy; 2026 grupoafinascab. Todos los derechos reservados.</p>
+    </footer>
+
+</body>
+</html>
